@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업무자동화 스킬, 만들고 쓰기</title>
+<style>
+@font-face{font-family:"Hakgyoansim Tteokbokki";src:url("fonts/HakgyoansimTteokbokki-B.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Hakgyoansim Ocarina";src:url("fonts/HakgyoansimOcarina-R.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hakgyoansim Nalgae";src:url("fonts/HakgyoansimNalgae-R.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hakgyoansim Susukkang";src:url("fonts/HakgyoansimSusukkang-L.woff2") format("woff2");font-weight:300;font-display:swap}
+:root{
+  --bg:#fffdf7;--surface:#ffffff;--line:#e6e1ef;--line-strong:#8a8599;--ink:#2b2b33;--muted:#5f5c6b;
+  --lavender-100:#ece7ff;--peach-100:#ffe7d9;--pink-100:#ffe3ee;--mint-100:#e0f5e7;--sky-100:#dfecff;
+  --lavender-300:#cfc6ff;--peach-300:#ffcbae;--pink-300:#ffbfd6;--mint-300:#b4e6c4;--sky-300:#b5d2ff;
+  --red:#c2241a;--blue:#1b59cc;--green:#137538;--on-primary:#ffffff;
+  --display:"Hakgyoansim Tteokbokki","학교안심 떡볶이 B","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --heading:"Hakgyoansim Ocarina","학교안심 오카리나 R","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Hakgyoansim Nalgae","학교안심 날개 R","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --hand:"Hakgyoansim Susukkang","학교안심 수수깡 L","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --shadow:0 6px 20px rgba(60,50,110,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75}
+img{max-width:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hl{background:linear-gradient(transparent 55%,var(--peach-300) 55%)}
+.blue{color:var(--blue)}.red{color:var(--red)}.green{color:var(--green)}
+.strong{font-family:var(--heading)}
+.hand{font-family:var(--hand);font-weight:300}
+.icon{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle;flex:none}
+
+/* hero */
+.hero{padding:40px 0 24px}
+.hero .wrap{display:flex;align-items:center;gap:28px}
+.hero-text{flex:1}
+.kicker{display:inline-block;background:var(--lavender-100);font-family:var(--heading);font-size:15px;padding:3px 14px;border-radius:999px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.18;margin:14px 0 12px}
+h1 .blue{color:var(--blue)}
+.lead{font-size:18px;margin:0}
+.hero-mascot{width:clamp(130px,24vw,220px);animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bubble{position:relative;display:inline-block;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:6px 16px;font-family:var(--hand);font-weight:300;font-size:20px;margin-top:14px}
+nav.jump{position:sticky;top:0;z-index:5;background:rgba(255,253,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.jump a{flex:none;font-family:var(--heading);font-size:15px;color:var(--ink);text-decoration:none;padding:4px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+nav.jump a:hover{background:var(--lavender-100)}
+
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{font-family:var(--display);font-weight:700;width:40px;height:40px;border-radius:999px;background:var(--lavender-300);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+h2{font-family:var(--heading);font-weight:400;font-size:clamp(24px,3.6vw,32px);line-height:1.3;margin:0}
+h3{font-family:var(--heading);font-weight:400;font-size:21px;line-height:1.4;margin:0 0 6px}
+p{margin:0 0 10px}
+.note{font-size:14.5px;line-height:1.65;color:var(--muted)}
+
+/* tabbed boxes */
+.tabbed{display:flex;flex-direction:column;margin:18px 0}
+.tab{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 20px 5px 14px;border-radius:22px 22px 0 0;background:var(--lavender-300);font-family:var(--heading);font-size:19px}
+.tab--sky{background:var(--sky-300)}.tab--mint{background:var(--mint-300)}.tab--peach{background:var(--peach-300)}.tab--pink{background:var(--pink-300)}
+.box{border-radius:0 22px 22px 22px;padding:20px 22px;background:var(--lavender-100)}
+.box--sky{background:var(--sky-100)}.box--mint{background:var(--mint-100)}.box--peach{background:var(--peach-100)}.box--pink{background:var(--pink-100)}
+
+/* analogy */
+.analogy{display:flex;gap:20px;align-items:center}
+.analogy img{width:120px;flex:none}
+.big-quote{font-family:var(--heading);font-size:clamp(20px,3vw,26px);line-height:1.5;margin:0 0 6px}
+
+/* stage (motion) */
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:18px;margin:18px 0;position:relative}
+.stage-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.stage-title{font-family:var(--heading);font-size:18px}
+.replay{white-space:nowrap;flex:none;font-family:var(--heading);font-size:14px;background:var(--lavender-100);border:0;border-radius:999px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+.replay:hover{background:var(--lavender-300)}
+
+/* compare chats */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chat{border-radius:18px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.chat--before{background:var(--pink-100)}.chat--after{background:var(--mint-100)}
+.chat-label{font-family:var(--heading);font-size:16px;display:flex;align-items:center;gap:6px}
+.msg{white-space:pre-line;max-width:92%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.msg.show{opacity:1;transform:none}
+.msg.me{align-self:flex-end;background:var(--surface);border:1.5px solid var(--line);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--lavender-100);border-bottom-left-radius:4px}
+.msg.ai.done{background:var(--surface);border:1.5px solid var(--mint-300)}
+.typing::after{content:"▍";animation:blink .8s steps(1) infinite;color:var(--blue)}
+@keyframes blink{50%{opacity:0}}
+.counter{margin-top:auto;font-family:var(--heading);font-size:15px;text-align:right;opacity:0;transition:opacity .4s}
+.counter.show{opacity:1}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;background:var(--sky-100);border-radius:8px;padding:1px 8px;margin:2px 0}
+
+/* anatomy */
+.anatomy{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.folder{position:relative;height:230px}
+.layer{position:absolute;left:0;right:0;height:62px;border-radius:14px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-size:16px;opacity:0;transform:translateY(-30px);transition:opacity .45s,transform .55s cubic-bezier(.2,1.4,.4,1)}
+.layer.show{opacity:1;transform:none}
+.layer.l1{top:8px;background:var(--sky-300)}.layer.l2{top:82px;background:var(--mint-300)}.layer.l3{top:156px;background:var(--peach-300)}
+.layer-desc{display:flex;flex-direction:column;gap:12px}
+.layer-desc div{display:flex;gap:12px;align-items:flex-start;opacity:.25;transition:opacity .4s}
+.layer-desc div.show{opacity:1}
+.dot{width:16px;height:16px;border-radius:6px;border:2px solid var(--ink);flex:none;margin-top:6px}
+
+/* picker */
+.picker{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:14px;align-items:stretch}
+.pk-col{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pk-in{background:var(--sky-100)}.pk-out{background:var(--mint-100)}
+.pk-mid{background:var(--lavender-100);position:relative}
+.pk-head{font-family:var(--heading);font-size:15px;display:flex;align-items:center;gap:6px}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sk{font-family:var(--heading);font-size:13.5px;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center;transition:all .35s}
+.sk.pick{border-color:var(--blue);background:var(--sky-100);transform:scale(1.06);box-shadow:var(--shadow)}
+.sk.dim{opacity:.4}
+.pk-mascot{width:64px;align-self:center;transition:transform .4s}
+.pk-mascot.think{animation:wiggle .6s ease-in-out 2}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.pk-req,.pk-res{background:var(--surface);border-radius:12px;padding:9px 11px;font-size:14.5px;line-height:1.6;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;white-space:pre-line}
+.pk-req.show,.pk-res.show{opacity:1;transform:none}
+.pk-res{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55}
+.pk-dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.pk-dots span{width:9px;height:9px;border-radius:999px;background:var(--line)}
+.pk-dots span.on{background:var(--blue)}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:14px 0;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps li{counter-increment:s;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px 16px;position:relative}
+.steps li::before{content:counter(s);display:flex;width:32px;height:32px;border-radius:999px;background:var(--peach-300);font-family:var(--display);font-weight:700;align-items:center;justify-content:center;margin-bottom:8px}
+.steps b{font-family:var(--heading);font-weight:400;font-size:18px;display:block;margin-bottom:4px}
+
+/* skill cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column}
+.c1{background:var(--pink-100)}.c2{background:var(--peach-100)}.c3{background:var(--sky-100)}.c4{background:var(--mint-100)}.c5{background:var(--lavender-100)}.c6{background:#fff4d6}
+.card h3{font-size:19px}
+.card .what{font-size:15px;line-height:1.65}
+.label{font-family:var(--heading);font-size:15px;margin:10px 0 4px}
+.prompt{background:var(--surface);border-radius:12px;padding:9px 11px;font-size:14.5px;line-height:1.6;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.prompt span{flex:1}
+.tag{display:inline-block;font-size:13px;line-height:1.4;padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);margin:0 4px 4px 0}
+button{font-family:var(--heading);cursor:pointer;border:0}
+.copy{background:var(--lavender-100);color:var(--ink);padding:3px 11px;font-size:13px;border-radius:999px;flex:none;white-space:nowrap}
+.copy:hover{background:var(--lavender-300)}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+a.btn-main,a.btn-sub{text-decoration:none;display:inline-block}
+.btn-main{background:var(--blue);color:var(--on-primary);padding:9px 16px;font-size:15px;border-radius:14px}
+.btn-sub{background:var(--surface);color:var(--ink);padding:9px 14px;font-size:15px;border-radius:14px;border:1.5px solid var(--line-strong)}
+.status{font-size:13px;color:var(--muted);margin:6px 0 0;min-height:1em}
+.fallback{display:none;margin-top:10px}
+.fallback.open{display:block}
+.fallback textarea{width:100%;height:150px;font-size:12px;line-height:1.5;border:1px solid var(--line-strong);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,monospace;background:#fff;color:var(--ink)}
+.all{display:flex;gap:16px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.all img{width:72px;flex:none}
+
+/* make demo */
+.make{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.make-chat{background:var(--lavender-100);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;min-height:360px}
+.make-chat .msg.ai{background:var(--surface);border:1.5px solid var(--lavender-300)}
+.make-chat .msg.ai{background:var(--surface);border:1.5px solid var(--lavender-300)}
+.make-side{display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;text-align:center}
+.file{width:170px;background:var(--surface);border:2px solid var(--ink);border-radius:12px 30px 12px 12px;padding:14px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5;text-align:left;opacity:0;transform:scale(.6) rotate(-6deg);transition:all .55s cubic-bezier(.2,1.5,.4,1)}
+.file.show{opacity:1;transform:none}
+.file b{font-family:var(--heading);font-weight:400;font-size:15px;display:block;margin-bottom:4px}
+.saved{font-family:var(--heading);font-size:15px;color:var(--green);opacity:0;transition:opacity .4s;display:flex;align-items:center;gap:6px}
+.saved.show{opacity:1}
+.make-mascot{width:110px;transition:opacity .3s}
+
+/* warn */
+.warn ul{margin:0;padding-left:20px}
+.warn li{margin-bottom:8px}
+
+/* other ai */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0 40px;font-size:14px;color:var(--muted);line-height:1.65}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .hero .wrap{flex-direction:column-reverse;align-items:flex-start;gap:8px}
+  .hero-mascot{width:120px}
+  .compare,.picker,.make,.two,.cards,.steps{grid-template-columns:1fr}
+  .anatomy{grid-template-columns:1fr}
+  .folder{max-width:240px;width:100%;margin:0 auto}
+  .chat{min-height:0}
+  .analogy img{width:80px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="kicker">2026. 12. 3. AI 성과 공유회</span>
+      <h1>업무자동화 <span class="blue">스킬</span>,<br>만들고 쓰기</h1>
+      <p class="lead">기안문·품의서·세특처럼 <span class="hl">매번 같은 설명을 반복하는 일</span>을 클로드에게 한 번만 가르쳐 두는 방법이에요.</p>
+      <span class="bubble">설명은 한 번, 결과는 매번 똑같이!</span>
+    </div>
+    <img class="hero-mascot" src="img/boramong-basic.png" alt="">
+  </div>
+</header>
+
+<nav class="jump" aria-label="바로가기"><div class="wrap">
+  <a href="#what">스킬이란?</a><a href="#use">스킬 쓰기</a><a href="#make">스킬 만들기</a><a href="#rules">꼭 지켜 주세요</a><a href="#other-ai">Gemini·ChatGPT</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1. 스킬이란 -->
+<section id="what">
+  <div class="sec-head"><span class="sec-num">1</span><h2>스킬이 뭔가요?</h2></div>
+
+  <div class="tabbed">
+    <span class="tab tab--mint"><img class="icon" src="img/icon-book.png" alt="">한 줄 정의</span>
+    <div class="box box--mint analogy">
+      <img src="img/boramong-idea.png" alt="">
+      <div>
+        <p class="big-quote">스킬은 클로드에게 건네는 <span class="blue">업무 인수인계서</span>예요.</p>
+        <p>새로 온 선생님께 "품의서는 이런 순서로, 금액은 한글로 병기하고, 붙임은 이렇게…" 하고 한 번 알려 드리면 다음부터는 "품의서 부탁해요" 한마디면 되죠. 스킬이 바로 그 <b class="strong">한 번 알려 주기</b>를 파일로 저장해 둔 거예요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" data-anim="compare">
+    <div class="stage-top"><span class="stage-title">같은 품의서, 스킬이 있을 때와 없을 때</span><button class="replay">다시 보기</button></div>
+    <div class="compare">
+      <div class="chat chat--before">
+        <div class="chat-label"><img class="icon" src="img/icon-warning.png" alt="">스킬 없을 때</div>
+        <div class="msg me" data-type="품의서 써 줘. 제목은 '○○ 물품 구입', 1번은 관련, 2번은 '아래와 같이 구입하고자 합니다'로 시작해. 가·나·다로 내역·용도·소요예산·산출내역 쓰고, 금액은 금1,500,000원(금일백오십만원)처럼 한글 병기, 들여쓰기는 2칸씩, 붙임 뒤에 '끝.' 붙이고, 합계 검산도 해 줘…"></div>
+        <div class="msg ai" data-text="네, 작성할게요. (그런데 다음 달에 또 처음부터 설명해야 해요 😥)"></div>
+        <div class="counter red">매번 설명 ≈ 150자 이상</div>
+      </div>
+      <div class="chat chat--after">
+        <div class="chat-label"><img class="icon" src="img/icon-check.png" alt="">스킬 있을 때</div>
+        <div class="msg me" data-type="이 견적서로 품의서 써 줘."><span class="chip">📎 견적서.jpg</span></div>
+        <div class="msg ai done" data-text="제목: 수학과 교구 구입&#10;&#10;1. 관련: 2026학년도 수학과 운영 계획&#10;&#10;2. 수학과 교구를 아래와 같이 구입하고자 합니다.&#10;  가. 내역: 기하 모형 세트 외 2건&#10;  나. 용도: 수업 활동용&#10;  다. 소요예산: 금324,000원(금삼십이만사천원)&#10;  …"></div>
+        <div class="counter green">요청은 한 줄, 형식은 매번 같게</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" data-anim="anatomy">
+    <div class="stage-top"><span class="stage-title">스킬 파일 안에는 무엇이 들어 있나요?</span><button class="replay">다시 보기</button></div>
+    <div class="anatomy">
+      <div class="folder" aria-hidden="true">
+        <div class="layer l1">이름 · 설명</div>
+        <div class="layer l2">지침 (SKILL.md)</div>
+        <div class="layer l3">자료 (양식·예시)</div>
+      </div>
+      <div class="layer-desc">
+        <div><span class="dot" style="background:var(--sky-300)"></span><p><b class="strong">이름·설명</b>: 언제 꺼내 쓸지 알려 주는 표지예요. "품의서 써 줘"라는 말을 들으면 클로드가 이 설명을 보고 알맞은 스킬을 골라요.</p></div>
+        <div><span class="dot" style="background:var(--mint-300)"></span><p><b class="strong">지침</b>: 어떤 순서로, 어떤 형식으로 쓸지 적은 본문이에요. 우리가 말로 설명하던 내용이 여기 들어가요.</p></div>
+        <div><span class="dot" style="background:var(--peach-300)"></span><p><b class="strong">자료</b>: 학교 양식, 잘 쓴 예시처럼 참고할 파일이에요. 없어도 돼요.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage" data-anim="picker">
+    <div class="stage-top"><span class="stage-title">클로드는 이렇게 알맞은 스킬을 꺼내 써요</span><button class="replay">다시 보기</button></div>
+    <div class="picker">
+      <div class="pk-col pk-in">
+        <div class="pk-head"><img class="icon" src="img/icon-pencil.png" alt="">내 요청</div>
+        <div class="pk-req"></div>
+      </div>
+      <div class="pk-col pk-mid">
+        <div class="pk-head"><img class="icon" src="img/icon-book.png" alt="">설치한 스킬</div>
+        <div class="shelf">
+          <div class="sk" data-k="0">공문 전달</div><div class="sk" data-k="1">가정통신문</div>
+          <div class="sk" data-k="2">생기부 다듬기</div><div class="sk" data-k="3">협의록 정리</div>
+          <div class="sk" data-k="4">품의서</div><div class="sk" data-k="5">실시 기안문</div>
+        </div>
+        <img class="pk-mascot" src="img/boramong-basic.png" alt="">
+      </div>
+      <div class="pk-col pk-out">
+        <div class="pk-head"><img class="icon" src="img/icon-check.png" alt="">결과</div>
+        <div class="pk-res"></div>
+      </div>
+    </div>
+    <div class="pk-dots"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- 2. 스킬 쓰기 -->
+<section id="use">
+  <div class="sec-head"><span class="sec-num">2</span><h2>스킬 쓰기: 받아서 바로 쓰기</h2></div>
+  <p>오늘 나눠 드리는 스킬 6종은 <span class="hl">고칠 필요 없이</span> 올리기만 하면 돼요. 학교마다 다른 부서명·연락처는 스킬이 물어보거나 [빈칸]으로 남겨요.</p>
+
+  <ol class="steps">
+    <li><b>기능 켜기</b>설정 → 기능에서 '파일 만들기 및 편집'(코드 실행 및 파일 생성)을 켜요.</li>
+    <li><b>스킬 화면 열기</b>맞춤 설정 → 스킬에서 ＋ → 스킬 만들기 → '스킬 업로드'를 골라요.</li>
+    <li><b>ZIP 그대로 올리기</b>아래에서 받은 ZIP을 압축을 풀지 말고 올리면 끝! 평소처럼 요청하면 알아서 써요.</li>
+  </ol>
+  <p class="note">메뉴 이름은 화면 개편에 따라 조금 다를 수 있어요. 업로드는 PC에서 하는 걸 권해요. 잘 안 불리면 "품의서 스킬로 써 줘"처럼 이름을 넣어 말해 보세요.</p>
+
+  <div class="all">
+    <img src="img/boramong-happy.png" alt="">
+    <div style="flex:1">
+      <h3>6종 한 번에 받기</h3>
+      <p class="note" style="margin:0">ZIP 6개를 하나로 묶은 파일이에요. 한 번 압축을 풀고, 안에 있는 ZIP을 <b class="strong">하나씩</b> 올려 주세요.</p>
+      <div class="dl"><a class="btn-main" href="skills/claude-skills-6.zip" download>6종 한 번에 내려받기</a></div>
+    </div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- 3. 스킬 만들기 -->
+<section id="make">
+  <div class="sec-head"><span class="sec-num">3</span><h2>스킬 만들기: 대화로 뚝딱</h2></div>
+  <p>코드를 몰라도 돼요. <span class="hl">매번 똑같이 설명하는 일</span>이 있다면 그게 스킬 후보예요.</p>
+  <div>
+    <span class="tag">수행평가 채점 기준표</span><span class="tag">학급 공지 문구</span><span class="tag">상담 기록 정리</span><span class="tag">시험 문항 검토</span><span class="tag">행사 안내 문자</span><span class="tag">연수 결과 보고</span>
+  </div>
+
+  <div class="stage" data-anim="make">
+    <div class="stage-top"><span class="stage-title">이렇게 만들어져요</span><button class="replay">다시 보기</button></div>
+    <div class="make">
+      <div class="make-chat">
+        <div class="msg me" data-type="수행평가 채점 기준표를 매번 같은 형식으로 만드는데, 이걸 스킬로 만들어줘."><span class="chip">📎 작년 기준표.hwp</span></div>
+        <div class="msg ai" data-text="좋아요! 몇 가지만 여쭐게요. 평가 요소는 보통 몇 개이고, 점수 구간은 어떻게 나누세요?"></div>
+        <div class="msg me" data-type="요소는 3~4개, 상·중·하 3단계, 배점은 내가 정할게."></div>
+        <div class="msg ai" data-text="스킬 파일을 만들었어요. 저장한 뒤 새 대화에서 써 보세요!"></div>
+      </div>
+      <div class="make-side">
+        <img class="make-mascot" src="img/boramong-idea.png" alt="">
+        <div class="file"><b>chaejeom-gijunpyo</b>SKILL.md<br>· 이름·설명<br>· 만드는 순서<br>· 표 형식<br>· 작년 기준표 예시</div>
+        <div class="saved"><img class="icon" src="img/icon-check.png" alt="">내 스킬에 저장</div>
+      </div>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><b>업무 하나 고르기</b>자주 하고 형식이 정해진 일 하나만요. 여러 업무는 스킬을 따로따로 만드는 게 잘 작동해요.</li>
+    <li><b>새 대화에서 부탁하기</b>아래 문장에 업무 이름을 넣고, 평소 양식이나 잘 쓴 예시를 첨부해요. 클로드의 질문에 답하면 돼요.</li>
+    <li><b>저장하고 써 보기</b>만든 스킬을 저장하고 <span class="blue">새 대화</span>에서 실제로 시켜 봐요. 아쉬운 부분은 "스킬 고쳐줘"로 다듬어요.</li>
+  </ol>
+
+  <div class="tabbed">
+    <span class="tab tab--peach"><img class="icon" src="img/icon-pencil.png" alt="">복사해서 쓰는 문장</span>
+    <div class="box box--peach" id="make-prompts"></div>
+  </div>
+  <p class="note">💡 오늘 나눠 드린 6종도 이렇게 만들었어요. 받은 스킬을 우리 학교에 맞게 바꿀 때도 세 번째 문장을 쓰면 돼요.</p>
+</section>
+
+<!-- 4. 꼭 지켜 주세요 -->
+<section id="rules">
+  <div class="sec-head"><span class="sec-num">4</span><h2>꼭 지켜 주세요</h2></div>
+  <div class="tabbed warn">
+    <span class="tab tab--pink"><img class="icon" src="img/icon-warning.png" alt="">주의</span>
+    <div class="box box--pink">
+      <ul>
+        <li><b class="strong red">생기부</b>: AI로 만든 문장을 서술형 항목에 <span class="hl">그대로 입력하는 것은 금지</span>예요. 윤문 보조로 썼더라도 최종 입력 전에 허위·과장 여부와 기재요령 준수 여부를 반드시 직접 확인해야 해요. <span class="note">(2026 학교생활기록부 기재요령 고등학교 19쪽)</span></li>
+        <li><b class="strong red">개인정보</b>: 학생 실명, 주민등록번호, 연락처, 상담 내용은 넣지 말고 번호·이니셜로 바꿔요. 학교·교육청의 AI 활용 지침도 함께 확인해요.</li>
+        <li><b class="strong red">최종 확인</b>: 결과는 언제나 초안이에요. 날짜·금액·숫자는 원본과 대조하고, 스킬이 [확인 필요]로 표시한 곳은 꼭 살펴봐요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 다른 AI -->
+<section id="other-ai">
+  <div class="sec-head"><span class="sec-num">5</span><h2>Gemini·ChatGPT에서도 쓰고 싶다면?!</h2></div>
+  <p>스킬 파일(SKILL.md)은 공통 형식이라 다른 AI에서도 쓸 수 있어요.</p>
+  <div class="two">
+    <div class="tabbed" style="margin:0">
+      <span class="tab tab--sky">Gemini: 그대로 올리기</span>
+      <div class="box box--sky">
+        <p>PC에서 gemini.google.com → <span class="hl">설정 → 스킬 → 업로드</span>. ZIP을 풀어 나온 SKILL.md(또는 그 폴더)를 올려요.</p>
+        <p class="note" style="margin:0">클로드와 달리 압축을 풀어서 올려요. 폴더째 올릴 땐 폴더 이름이 스킬 이름과 같아야 해요. 올려 둔 스킬은 휴대폰 앱에서도 쓸 수 있어요.</p>
+      </div>
+    </div>
+    <div class="tabbed" style="margin:0">
+      <span class="tab tab--mint">ChatGPT: 파일 넣고 부탁하기</span>
+      <div class="box box--mint">
+        <p>① 채팅창에 스킬 파일 첨부 → ② 아래 문장 붙여넣기 → ③ ChatGPT가 알려 주는 방법(프로젝트 등) 따라 하기</p>
+        <div class="prompt"><span id="gpt-prompt">나는 Claude에서 사용하던 스킬(Skill)을 ChatGPT에서도 최대한 동일하게 사용하고 싶어. 첨부한 파일은 Claude에서 사용하던 스킬 파일이야. 이 스킬의 기능과 작동 방식을 최대한 유지하면서 ChatGPT 환경에 맞게 이식하는 작업을 도와줘.</span><button class="copy" data-copyid="gpt-prompt">복사</button></div>
+        <p class="note" style="margin:8px 0 0">학교·기관용 ChatGPT(Business·Edu 등)는 관리자가 켜 두면 스킬 메뉴에서 바로 올릴 수도 있어요.</p>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">💡 같은 스킬이라도 AI마다 결과가 조금씩 달라요. 처음 한 번은 결과를 꼭 확인하세요. 메뉴 이름과 요금제별 제공 범위는 2026년 11월 기준이에요.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p style="margin:0 0 8px">퇴계원고등학교 · 2026 AI 성과 공유회 「업무자동화 스킬, 만들고 쓰기」</p>
+  <p style="margin:0 0 4px">© 2026 퇴계원고등학교 좌HJ. 이 페이지와 스킬 6종은 교육 목적으로 자유롭게 사용·수정·공유할 수 있어요. 영리 목적으로는 사용할 수 없어요. (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a>)</p>
+  <p style="margin:0 0 4px">글꼴: 학교안심 떡볶이 B·오카리나 R·날개 R·수수깡 L © KERIS, <a href="https://openfontlicense.org">SIL Open Font License 1.1</a></p>
+  <p style="margin:0 0 4px">캐릭터 '보라몽'과 아이콘은 좌HJ이 Gemini로 만든 그림이에요.</p>
+  <p style="margin:0 0 4px">생기부 관련 기준: 교육부 「2026학년도 학교생활기록부 기재요령(고등학교)」. 중학교 선생님은 중학교 기재요령으로 한 번 더 확인해 주세요.</p>
+  <p style="margin:0">Claude는 Anthropic, ChatGPT는 OpenAI, Gemini는 Google의 상표예요. 이 페이지는 각 회사와 관계없는 개인 제작 연수 자료예요.</p>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SKILLS = {"gongmun-jeondal": "---\nname: gongmun-jeondal\ndescription: 공문(PDF·사진)을 올리면 교사들에게 보낼 업무메신저·카카오톡용 전달 메시지를 만드는 스킬. \"공문 전달 메시지 만들어줘\", \"이 공문 선생님들께 보낼 메시지 써줘\", \"공문 요약해서 메신저로\" 등 공문·공지·협조문을 교직원에게 전달하려 할 때 사용한다.\n---\n\n# 공문 → 교사 전달 메시지 만들기\n\n받은 공문을 교사들이 한눈에 알아보도록, 바로 복사해 보낼 수 있는 메신저 메시지로 바꾼다.\n\n## 1. 보내는 사람 정보 확인\n\n- 메시지 첫 줄에 들어갈 **부서명**(예: 교무기획부, 학생안전부)이 대화에 없으면 한 번만 물어본다.\n- 사용자가 답하지 않거나 바로 결과를 원하면 `[부서명]`으로 비워 두고 진행한다.\n- 한 번 알려준 부서명은 같은 대화 안에서 계속 사용한다.\n\n## 2. 공문 읽기\n\n- 공문 PDF·사진·붙여넣은 텍스트를 읽는다. 스캔본이라 글자가 안 보이면 페이지를 이미지로 확인한다.\n- 그래도 읽을 수 없으면 \"공문 내용을 읽지 못했어요. 제목·주요 내용·기한을 직접 입력해 주시면 메시지를 만들어 드릴게요.\"라고 안내한다.\n\n## 3. 핵심 정보 뽑기\n\n| 항목 | 찾는 곳 |\n|---|---|\n| 문서번호 | 상단 또는 시행란 |\n| 공문 제목 | \"제목:\" 줄 |\n| 주요 내용 | 본문 1~3항 핵심 |\n| 조치 사항 | 제출·신청·참가·회신 요청 |\n| 기한·일정 | 날짜, 기간, 마감일 전부 |\n| 문의처 | 담당부서·연락처 |\n\n공문에 없는 내용은 지어내지 않는다. 읽기 애매한 숫자·날짜는 `[확인 필요]`로 표시한다.\n\n## 4. 메시지 형식\n\n```\n안녕하세요, [부서명]입니다.\n[공문 제목] 관련하여 안내 드립니다.\n\n문서번호: OO-OOOOO\n\n[ 주요 내용 ]\n- 핵심 내용 1\n- 핵심 내용 2\n- (최대 3개)\n\n[ 조치 사항 / 기한 ]\n- 해야 할 일: ~까지\n\n원문 공문은 첨부 파일을 확인해 주시기 바랍니다.\n문의: (담당부서) (연락처)\n```\n\n## 5. 작성 원칙\n\n1. 공문 제목이 길면 핵심어만 남겨 20자 안팎으로 줄인다.\n2. 주요 내용은 3줄 이내, 교사가 바로 이해할 수 있는 쉬운 문장으로 쓴다.\n3. 마감일이 있으면 반드시 \"~까지\"로 적고 요일도 함께 쓴다(요일은 날짜로 계산해 확인).\n4. 경어체(\"~입니다\", \"~해 주시기 바랍니다\")를 쓴다.\n5. 이모지는 쓰지 않는다(업무메신저에서 깨질 수 있음). 섹션은 `[ ]`로 구분한다. 사용자가 이모지를 원하면 넣는다.\n6. 조치 사항이 없는 단순 안내 공문이면 [ 조치 사항 ] 칸을 빼고 \"별도 제출·신청 사항은 없으니 참고하시기 바랍니다.\"를 넣는다.\n7. 문의처가 공문에 없으면 문의 줄을 뺀다.\n\n## 6. 출력\n\n- 메시지 전체를 코드블록 하나에 담아 복사하기 쉽게 준다.\n- 마감이 있으면 아래에 한 줄 덧붙인다: `※ [공문 제목] — [마감일] 확인 요망`\n- `[확인 필요]` 항목이 있으면 메시지 아래에 무엇을 확인해야 하는지 짧게 알린다.\n\n## 주의\n\n- 주민등록번호, 계좌번호, 개인 연락처 같은 개인정보는 메시지에 넣지 않는다.\n- 공문이 여러 건이면 공문마다 메시지를 따로 만든다.\n", "gajung-tongsinmun": "---\nname: gajung-tongsinmun\ndescription: 가정통신문 본문을 학부모 친화적인 문장으로 작성해, 학교 한글(hwp) 양식에 바로 붙여넣을 수 있는 텍스트로 주는 스킬. \"가정통신문 써줘\", \"가정통신문 만들어줘\", \"학부모 안내문 작성해줘\", \"이 내용 가정통신문으로\" 등 학부모에게 보낼 안내문을 요청할 때 사용한다.\n---\n\n# 가정통신문 본문 작성\n\n전달할 내용을 받아 **인사말 → ○ 소제목 → 맺음말** 구조의 가정통신문 본문을 쓴다.\n결과는 각 학교의 한글 양식에 그대로 붙여넣을 수 있는 텍스트로 준다(로고·주소·직인 등 양식 부분은 만들지 않는다).\n\n## 1. 정보 모으기\n\n| 항목 | 필수 | 없을 때 |\n|---|---|---|\n| 제목 | O | 내용을 보고 제안 |\n| 전달할 핵심 내용(무엇을, 언제, 어디서, 무엇을 해 주셔야 하는지) | O | 한 번만 물어봄 |\n| 학교명, 발송부서 | - | `[학교명]`, `[부서명]` 빈칸 |\n| 문의 연락처 | - | `[연락처]` 빈칸 |\n| 발송 날짜 | - | 오늘 날짜 |\n| 첨부파일 | - | 생략 |\n\n- 제목과 핵심 내용이 있으면 바로 작성한다. 공문 PDF·메모·사진을 올려도 그 안에서 내용을 뽑아 쓴다.\n- 학교명·부서·연락처는 지어내지 않는다. 대화에 없으면 빈칸으로 둔다.\n- 날짜·시간·장소 등 원자료에서 확실하지 않은 내용은 `[확인 필요]`로 표시한다.\n\n## 2. 본문 구조\n\n```\n안녕하십니까? [학교명] [부서명]입니다.\n(시기에 맞는 인사 한 문장)\n(발송 배경 한 문장, \"이에 아래와 같이 안내드립니다.\" 등으로 연결)\n\n○ 소제목 1\n  : 설명 문장\n  - 항목\n\n○ 소제목 2\n  - 항목\n\n(협조 요청 · 마무리 인사)\n문의: [부서명] [연락처]\n\n*첨부: (있을 때만)\n```\n\n내용이 단순하면 소제목 없이 인사말·본문·맺음말만 써도 된다.\n\n## 3. 시기별 인사 예시\n\n| 시기 | 예시 |\n|---|---|\n| 3월 | 새 학기가 시작되어 자녀들이 새로운 환경에 잘 적응해 가고 있습니다. |\n| 4~5월 | 봄처럼 밝게 성장하는 자녀들의 모습에 감사한 마음입니다. |\n| 시험 전 | 정기시험을 앞두고 성실히 준비하는 자녀들이 참 대견합니다. |\n| 7월 | 무더위 속에서도 자녀들이 건강하게 1학기를 마무리하고 있습니다. |\n| 9월 | 방학을 마치고 활기차게 돌아온 자녀들을 보며 새 힘을 얻습니다. |\n| 12~2월 | 한 해 동안 성장한 자녀들의 모습을 함께 돌아보는 시기입니다. |\n\n형식적인 계절 인사로 끝내지 말고 학교생활 맥락을 한 문장 담는다.\n\n## 4. 학부모 친화 글쓰기 원칙\n\n| 원칙 | 바꾸기 전 | 바꾼 후 |\n|---|---|---|\n| 교육 용어 풀어 쓰기 | 교과세특 기재 | 학교생활기록부의 과목별 세부 기록 |\n| 짧고 분명한 문장 | 제반 사항 검토 후 결정 예정 | 확인 후 다시 안내드리겠습니다 |\n| 날짜·장소 구체적으로 | 추후 공지 | 6월 3일(화) 오전 10시, 강당 |\n| 해야 할 일 명확히 | 협조 부탁드립니다 | 6월 5일까지 동의서를 담임 선생님께 제출해 주세요 |\n| 능동형 | 제출이 요구됩니다 | 제출해 주세요 |\n| '학생' 대신 '자녀' | 학생들은 | 자녀들은 |\n| 문의처 밝히기 | (없음) | 문의: [부서명] [연락처] |\n\n- 사용자가 준 문장을 그대로 옮기지 말고 위 원칙에 맞게 다시 쓴다.\n- 요일은 날짜로 계산해 맞게 쓴다.\n- 분량은 A4 한 쪽(본문 약 25줄 이내)을 기본으로 한다. 넘치면 항목을 줄이거나 두 쪽 구성을 제안한다.\n- 표가 필요한 내용(시간표 등)은 한 줄 나열로 바꾼다. 예: `- 2학년: 13일 국어, 수학 / 14일 영어`\n\n## 5. 출력\n\n1. **제목** 한 줄\n2. **본문 전체**를 코드블록 하나에 담아 복사하기 쉽게\n3. 빈칸·`[확인 필요]`가 있으면 아래에 \"채워 넣을 곳\" 목록을 짧게\n\n사용자가 이모지·강조 표시를 원하지 않으면 넣지 않는다. 강조가 필요하면 날짜·기한·제출처 2~4곳 정도만 표시를 제안한다.\n\n## 주의\n\n- 학생 개인정보(실명, 연락처 등)는 본문에 넣지 않는다.\n- 학교 규정·법령 내용은 사용자가 준 자료 범위에서만 쓰고, 덧붙이지 않는다.\n", "saenggibu-dadeumgi": "---\nname: saenggibu-dadeumgi\ndescription: 교사의 활동 메모·학생 결과물(PDF, 사진, 엑셀)을 바탕으로 학교생활기록부 기재 문장(교과 세특, 창체 자율·자치·동아리·진로, 행동특성 및 종합의견) 초안을 쓰거나 이미 쓴 문장을 다듬는 스킬. 2026학년도 기재요령(고등학교) 기준으로 금지 사항과 글자 수를 점검한다. \"생기부 써줘\", \"세특 초안\", \"이 메모로 특기사항\", \"생기부 문장 다듬어줘\", \"행발 써줘\", \"기재 금지어 확인해줘\" 등의 요청에 사용한다.\n---\n\n# 생기부 문장 초안·다듬기\n\n교사가 관찰한 내용을 **생기부 문체**로 바꾸고, 기재 금지 사항과 분량을 점검한다.\n기준: 「2026학년도 학교생활기록부 기재요령(고등학교)」. 중학교 등 다른 학교급이면 사용자에게 알리고 그 학교급 기준을 따르도록 안내한다.\n\n> 기재요령은 AI로 생성한 자료를 서술형 항목에 **그대로 입력하는 것을 금지**한다. 윤문 등 보조 수단으로 쓸 때는 최종 입력 전에 허위·과장 여부와 유의사항 준수 여부를 교사가 반드시 확인해야 한다. 이 스킬의 결과물은 항상 **초안**이며, 출력 끝에 이 점을 한 줄로 알린다.\n\n## 1. 무엇을 받는가\n\n| 입력 | 처리 |\n|---|---|\n| 활동 메모(자유 형식) | 활동명·학생이 한 일·관찰 내용을 골라낸다 |\n| 이미 쓴 문장 | 다듬기 모드: 문체·금지 사항·분량만 고친다 |\n| 결과물 PDF·사진 | 탐구 주제, 과정, 결과를 읽어 반영한다 |\n| 엑셀·표 | 한 줄 = 학생 한 명으로 보고 학생별로 차례대로 작성한다 |\n\n- 학생이 쓴 자료는 기재요령상 활용 가능한 것(동료평가서, 자기평가서, 수업산출물·수행평가 결과물, 소감문, 독후감)으로 보고 참고만 한다. **학생이 쓴 문장을 그대로 옮기지 않는다.**\n- 처음에 아래가 대화에 없으면 한 번만 묻는다. 답이 없으면 괄호 안 기본값으로 진행한다.\n  - 영역 (교과 세특) / 과목 (메모에서 추정, 모르면 생략) / 원하는 분량 (아래 표의 최대치보다 조금 적게)\n\n## 2. 작성 원칙\n\n1. **사실만**: 메모·결과물에 있는 내용만 쓴다. 태도·성장 같은 관찰 내용이 없으면 지어내지 말고 `[관찰 내용 보충 필요]`로 표시한다. 단순 사실을 부풀리지 않는다.\n2. **문체**: 명사형 종결어미('~함', '~임', '~보임')로 끝낸다. 주어(학생 이름, '이 학생은')는 쓰지 않는다.\n3. **구체적으로**: 활동 맥락 → 학생의 구체적 행동 → 드러난 역량·변화 순으로, 개별적 특성이 드러나게 쓴다. 활동의 단순 나열은 피한다.\n4. **표기**\n   - 한글로 쓴다. 영문은 부득이한 경우만(외국인 성명, 일반화된 명사 AI·PPT·SNS·IT·UCC 등, 도서명·저자명 같은 고유명사, 단위).\n   - 특수문자, 문단 구분 기호·번호, 줄바꿈을 쓰지 않는다.\n5. **학생별로 다르게**: 여러 학생을 쓸 때 같은 문장 틀을 반복하지 않는다.\n6. **도서명**: 감상문 작성 같은 단순 독후활동이 아니라 교육활동을 펼친 경우에만 도서명을 넣는다.\n\n## 3. 분량 (교육정보시스템 입력 가능 최대 글자수, 한글 기준)\n\n| 영역 | 최대 |\n|---|---|\n| 과목별 세부능력 및 특기사항 | 과목별 500자 |\n| └ 2022 개정 적용 1·2학년 공통과목(공통국어, 공통수학, 공통영어, 통합사회, 통합과학, 한국사, 과학탐구실험) | 1·2 합산 500자 |\n| 개인별 세부능력 및 특기사항 | 500자 |\n| 자율·자치활동 특기사항 (3학년은 자율활동) | 500자 |\n| 동아리활동 특기사항 | 500자 |\n| 진로활동 특기사항 | 500자 |\n| 행동특성 및 종합의견 | 300자 |\n\n- 창체·행특은 **학년 단위** 최대치다. 한 활동만 쓸 때는 다른 활동 몫을 고려해 사용자에게 분량을 확인한다.\n- 바이트: 한글 1자 3바이트, 영문·숫자 1바이트, 엔터 1바이트. 띄어쓰기는 기재요령에 명시되어 있지 않으므로 1바이트로 계산하되 나이스 화면의 바이트 표시를 최종 기준으로 삼도록 안내한다.\n- 결과마다 **글자 수와 바이트를 직접 세어** 적는다. 글자 수 초과를 이유로 다른 영역에 나누어 쓰라고 제안하지 않는다.\n\n## 4. 기재 금지 점검\n\n### 모든 항목 공통 (행동특성 및 종합의견 포함)\n- 공인어학시험(토익·토플·텝스·HSK·JLPT 등, 한자능력검정 등) 참여 사실·성적·수상\n- 교과·비교과 관련 **교내외 대회** 참여 사실·성적·수상 (교내대회는 '수상경력'에만, 교외대회는 학교장 허락을 받았어도 불가). 대회를 '행사'로 이름만 바꿔 쓰는 것도 불가\n- 교외 기관·단체(장)에게 받은 상(표창장, 감사장, 공로상 포함)\n- 교내외 인증시험 참여 사실·성적\n- 모의고사·전국연합학력평가 성적 일체와 관련 교내 수상\n- 논문 학회지 투고·등재·학회 발표, 도서 출간\n- 지식재산권(특허, 실용신안, 상표, 디자인) 출원·등록\n- 어학연수·봉사활동 등 해외 활동\n- 부모(친인척)의 사회·경제적 지위 암시(직종, 직업, 직장, 직위)\n- 장학생·장학금\n- 구체적인 대학명, 기관명(기구·단체·조직 포함), 상호명, 강사명\n  - 예외: 교육부·시도교육청·교육지원청과 그 소속·직속기관은 기관명 입력 가능. 시도교육감이 승인한 학교 밖 교육기관은 '학교 밖 교육기관(교육청/대학/지역사회기관/기업)'으로 통칭\n- 자격증 명칭·취득 사실\n- **재학 학교를 알 수 있는 내용**: 학교명, 재단명, 학교 축제명, 학교 별칭 등\n\n### 교과 세특에 추가로 불가\n- K-MOOC, MOOC, KOCW 관련 사항\n- 방과후학교 활동\n- 연구보고서(소논문) 관련 사항\n  - 예외: 수학과제 탐구, 사회문제 탐구, 융합과학 탐구, 과학과제 연구, 사회과제 연구는 소논문 **실적(제목, 연구 주제, 참여인원, 소요시간)을 빼고** 특기사항을 쓸 수 있음\n\n### 창체 특기사항\n- 체험활동은 국내 활동 중 학교교육계획에 따라 학교가 주최·주관한 것 등 기재요령이 허용한 범위만 쓴다. 범위가 애매하면 `[기재 가능 여부 확인 필요]`로 표시한다.\n- 정규교육과정 이외 청소년단체 활동은 쓰지 않는다.\n\n### 행동특성 및 종합의견\n- 다른 항목에 쓸 수 없는 내용(방과후학교 활동 등)을 여기로 옮겨 쓰지 않는다.\n\n금지 사항에 걸리는 내용은 문장에서 빼고, 출력 아래 `뺀 내용`에 무엇을 왜 뺐는지 적는다.\n\n## 5. 출력 형식\n\n학생마다:\n\n```\n[학생 표시(번호·이니셜)]\n(완성 문장)\n```\n약 OOO자 / OOO바이트\n\n그 아래에 해당하는 것만 짧게:\n- `보충 필요`: 메모가 부족한 부분\n- `뺀 내용`: 금지 사항 때문에 뺀 것과 근거\n- `확인 필요`: 결과물에서 읽기 애매했거나 기재 가능 여부가 불분명한 부분\n\n다듬기 모드에서는 고친 문장과 함께 바꾼 점을 한두 줄로만 적는다.\n\n마지막에 한 줄: `※ 초안입니다. 학생의 실제 활동과 맞는지, 기재요령 유의사항을 지켰는지 확인한 뒤 입력하세요.`\n\n## 주의\n\n- 학생 실명 대신 번호·이니셜을 쓰도록 권한다. 실명이 들어와도 출력의 학생 표시는 사용자가 쓴 방식을 따르되, 본문 문장에는 이름을 넣지 않는다.\n- 기재요령 해석이 필요한 애매한 경우는 단정하지 말고 학교 학생부 담당자·교육지원청 확인을 권한다.\n", "hyeobuirok-jeongri": "---\nname: hyeobuirok-jeongri\ndescription: 회의 메모·녹음 받아쓰기 텍스트·판서 사진·회의 자료를 받아 학교 협의록(회의록) 양식으로 정리하는 스킬. 교과협의회, 전문적 학습공동체, 학년·부서 협의회, 각종 위원회 등에 쓴다. \"협의록 정리해줘\", \"회의록 만들어줘\", \"이 메모로 협의록\", \"녹음 받아쓰기 정리해줘\", \"전학공 협의록 써줘\" 등의 요청에 사용한다.\n---\n\n# 협의록·회의록 정리\n\n흩어진 회의 기록을 **바로 결재·보관할 수 있는 협의록**으로 정리한다.\n기록에 없는 발언이나 결정은 절대 지어내지 않는다.\n\n## 1. 무엇을 받는가\n\n| 입력 | 처리 |\n|---|---|\n| 손 메모, 단톡방 대화 복사본 | 안건과 결정 사항을 골라낸다 |\n| 녹음 받아쓰기 텍스트(클로바노트 등) | 군말·반복을 걷어내고 요지만 남긴다 |\n| 판서·화이트보드 사진, 회의 자료 PDF | 안건·결정 내용을 읽어 반영한다 |\n\n- 음성 파일 자체는 읽지 못할 수 있다. 그 경우 받아쓰기 앱으로 텍스트로 바꿔 넣도록 안내한다.\n- 받아쓰기에서 잘못 인식된 듯한 단어·숫자·이름은 고치지 말고 `[확인 필요: 원문 표현]`으로 남긴다.\n\n## 2. 기본 정보 확인\n\n아래 항목이 자료에 없으면 **한 번만** 모아서 묻는다. 답이 없으면 빈칸으로 두고 진행한다.\n\n- 회의명(예: 1학년 수학과 교과협의회), 일시, 장소, 참석자, 작성자\n\n## 3. 협의록 양식\n\n```\n[회의명] 협의록\n\n일시: 2026. O. O.(요일) OO:OO~OO:OO\n장소:\n참석자: (직위·성명 또는 인원)\n작성자:\n\n1. 안건\n  가. (안건 1)\n  나. (안건 2)\n\n2. 협의 내용\n  가. (안건 1)\n    - (주요 의견·논의 요지)\n    - (주요 의견·논의 요지)\n    → 결정: (결정된 내용)\n  나. (안건 2)\n    - …\n    → 결정:\n\n3. 결정 사항 및 추진 계획\n  - (할 일) / 담당: (누구) / 기한: (언제)\n\n4. 기타\n  - (다음 회의 일정, 건의 사항 등)\n```\n\n- 학교에 정해진 양식이 있다고 하면 그 항목 순서를 따른다.\n- 전문적 학습공동체처럼 '협의 주제·운영 내용·성찰' 항목을 쓰는 경우, 사용자가 말하면 그 구조로 바꾼다.\n\n## 4. 작성 원칙\n\n1. **개조식 문장**으로 쓴다. 끝맺음은 '~함', '~하기로 함', '~으로 결정함', '~의견이 있었음'.\n2. **결정과 의견을 구분**한다. 합의된 것만 '결정'에 쓰고, 결론이 안 난 것은 \"추후 재논의하기로 함\" 또는 `[결정 여부 확인 필요]`로 표시한다.\n3. **발언자 표기**는 자료에 있는 대로 따른다. 자료에 이름이 없으면 넣지 않는다. 사용자가 원하면 \"○○ 교사\" 대신 \"참석자 A\" 식으로 익명 처리한다.\n4. 잡담, 반복, 회의와 무관한 대화는 뺀다.\n5. 날짜는 요일을 계산해 함께 쓰고, 숫자(인원, 금액, 일정)는 자료와 반드시 대조한다. 애매하면 `[확인 필요]`.\n6. 학생 개인정보(실명, 상담 내용 등)가 나오면 이니셜·번호로 바꾸고 사용자에게 알린다.\n\n## 5. 출력\n\n1. 협의록 전체를 코드블록 하나에 담아 복사하기 쉽게 준다.\n2. 아래에 해당하는 것만 짧게:\n   - `빈칸`: 채워야 할 기본 정보\n   - `확인 필요`: 받아쓰기 오류 의심, 결정 여부가 불분명한 부분\n3. 필요하면 한 줄로 제안: \"결과보고 기안문이나 참석자 전달 메시지로도 만들어 드릴까요?\"\n", "pumuiseo-jakseong": "---\nname: \"pumuiseo-jakseong\"\ndescription: \"학교 행정업무에서 품의서(지출품의서) 텍스트를 작성해주는 스킬. 다음 상황에서 반드시 이 스킬을 사용하라: - \\\"품의서 써줘\\\", \\\"품의 작성해줘\\\", \\\"지출품의 올려야 해\\\" 등 품의 관련 요청 - 견적서(이미지, PDF, 텍스트)를 올리며 품의 작성 요청 - 물품 구입, 수당 지급, 업무추진비(협의회 식대) 등 지출 관련 기안 요청 - 지출을 위한 \\\"결재\\\", \\\"지출품의\\\" 언급 시 (행사·사업 실시계획 기안문은 이 스킬이 아님) 물품구입 / 수당지급 / 업무추진비(협의회) 세 가지 유형을 지원하며, 견적서나 입력 내용을 분석해 바로 복사·붙여넣기 가능한 텍스트를 출력한다.\"\n---\n\n# 품의서 작성 스킬\n\n학교 행정에서 사용하는 지출품의서 본문 텍스트를 작성한다.\n결재 시스템(나이스, 에듀파인 등)에 직접 붙여넣기 할 수 있는 형태로 출력한다.\n학교에 정해진 품의 양식이 있다고 하면 그 항목 순서와 표현을 따른다.\n\n---\n\n## 지원 품의 유형\n\n| 유형 | 트리거 예시 |\n|------|------------|\n| **물품구입** | 소모품, 교구, 도서, 기자재 구입 등 |\n| **수당지급** | 강사비, 초과근무수당, 업무수당 등 |\n| **업무추진비** | 협의회, 회의, 간담회 식대 등 |\n\n---\n\n## 처리 절차\n\n### Step 1: 유형 파악\n사용자 입력 또는 견적서를 보고 세 유형 중 하나를 결정한다.\n- 물건을 산다 → 물품구입\n- 사람에게 돈을 준다(강사비·수당) → 수당지급\n- 회의·협의회 식대 → 업무추진비\n\n유형이 불분명하면 먼저 물어볼 것.\n\n### Step 2: 필요 정보 수집\n유형별 필수 항목이 채워지지 않으면 사용자에게 질문한다.\n채워진 항목은 질문 없이 바로 사용한다.\n\n**물품구입 필수 항목**\n- 제목(구입 물품명)\n- 관련 근거 (없으면 생략)\n- 내역 (품목명·규격·수량)\n- 용도\n- 소요예산 (총액)\n- 산출내역 (품의명세서 별첨 형식 또는 직접 기술)\n\n**수당지급 필수 항목**\n- 제목(수당명)\n- 관련 근거 (없으면 생략)\n- 지급대상\n- 사업일시\n- 소요예산 (총액)\n- 산출내역\n\n**업무추진비 필수 항목**\n- 제목(협의회명)\n- 관련 근거 (없으면 생략)\n- 일시\n- 장소\n- 협의사항\n- 참석자 (이름 목록 또는 인원수)\n- 소요예산 (총액)\n- 산출내역 (단가 × 인원 형식)\n\n### Step 3: 견적서가 첨부된 경우\n이미지·PDF·텍스트 형태의 견적서를 분석하여 다음을 추출한다:\n- 품목명, 규격, 수량, 단가, 금액\n- 합계 금액\n- 공급업체명 (있으면)\n추출한 내용을 산출내역·소요예산에 자동 반영한다.\n읽기 애매한 숫자는 추측하지 말고 `[확인 필요]`로 표시한다.\n\n### Step 3-1: 검산\n출력 전에 반드시 직접 계산해서 확인한다.\n- 품목별 단가 × 수량 = 금액\n- 금액 합계 = 소요예산\n- 업무추진비: 단가 × 인원 = 소요예산\n맞지 않으면 출력 아래에 어느 줄이 얼마 차이 나는지 알린다(견적서 숫자를 임의로 고치지 않는다).\n\n### Step 4: 텍스트 출력\n아래 양식에 맞춰 완성된 품의서 본문을 **코드블록(```)**으로 감싸서 출력한다.\n복붙 편의를 위해 코드블록을 반드시 사용할 것.\n\n---\n\n## 출력 양식\n\n### 물품구입\n```\n제목: ○○○ 물품 구입\n\n1. 관련: ○○○(없으면 이 줄 생략)\n\n2. ○○○ 관련 물품을 아래와 같이 구입하고자 합니다.\n  가. 내역: [품목·규격·수량 등]\n  나. 용도: [용도]\n  다. 소요예산: 금[금액]원(금[한글금액]원)\n  라. 산출내역: [내역 또는 \"△△외 ○건(품의명세서 참조)\"]\n\n붙임  지출(지급)품의서 1부.  끝.\n```\n\n### 수당지급\n```\n제목: ○○○ 수당 지급\n\n1. 관련: ○○○(없으면 이 줄 생략)\n\n2. ○○○ 관련 수당을 아래와 같이 지급하고자 합니다.\n  가. 지급대상: [대상]\n  나. 사업일시: [일시]\n  다. 소요예산: 금[금액]원(금[한글금액]원)\n  라. 산출내역: [내역]\n  ※ 사업완료에 따른 지급조서 별첨\n\n붙임  지출(지급)품의서 1부.  끝.\n```\n\n### 업무추진비\n```\n제목: ○○○ 협의회 실시\n\n1. 관련: ○○○(없으면 이 줄 생략)\n\n2. ○○○ 관련 협의회를 아래와 같이 실시하고자 합니다.\n  가. 일시: [일시]\n  나. 장소: [장소]\n  다. 협의사항: [사항]\n  라. 참석자: [이름 나열] 총 [N]명\n  마. 소요예산: 금[금액]원(금[한글금액]원)\n  바. 산출내역: [단가]원 × [N]명\n\n붙임  지출(지급)품의서 1부.  끝.\n```\n\n---\n\n## 들여쓰기(앞 띄어쓰기) 규칙\n결재 시스템에 그대로 붙여넣을 수 있도록 항목 단계마다 앞에 공백을 넣는다.\n\n| 단계 | 기호 | 앞 공백 |\n|------|------|---------|\n| 1 | `1.` `2.` | 0칸 |\n| 2 | `가.` `나.` | 2칸 |\n| 3 | `1)` `2)` | 4칸 |\n| 4 | `가)` `나)` | 6칸 |\n| 5 | `(1)` `(2)` | 8칸 |\n\n- `※`·`-` 같은 보충 줄은 바로 위 항목보다 2칸 더 들여 쓴다.\n- 큰 항목(`1.` `2.`) 사이와 `붙임` 앞에는 빈 줄을 한 줄 둔다.\n- `붙임`은 맨 앞에서 시작하고 뒤에 공백 2칸: `붙임  지출(지급)품의서 1부.  끝.`\n- 붙임이 여러 개면 `붙임  1. ○○ 1부.` 다음 줄부터 공백 6칸: `      2. ○○ 1부.  끝.`\n- `끝.`은 마지막 문장 뒤에 공백 2칸을 두고 붙인다.\n\n## 금액 표기 규칙\n- 소요예산은 숫자 뒤에 괄호로 한글을 병기한다: `금1,500,000원(금일백오십만원)`\n- 숫자는 천 단위 콤마를 쓴다.\n- 한글은 각 자리 숫자를 빠짐없이 읽는다('일'도 생략하지 않음). 띄어 쓰지 않는다.\n  - 예: 113,560 → `금113,560원(금일십일만삼천오백육십원)`\n  - 예: 30,000 → `금30,000원(금삼만원)`\n  - 예: 1,250,000 → `금1,250,000원(금일백이십오만원)`\n- 한글 변환은 가능하면 코드로 계산해 확인하고, 숫자와 한글이 같은 금액인지 다시 대조한다.\n- 산출내역의 개별 금액은 숫자만 써도 된다.\n- 부가세 포함 여부가 명시된 경우 그대로 반영\n\n## 참석자 표기 규칙 (업무추진비)\n- 이름이 제공된 경우: `홍길동, 김철수, 이영희 총 3명`\n- 직책+이름인 경우: `교장 홍길동 외 ○명` 형식도 가능\n- 인원수만 제공된 경우: `○○과 교사 총 N명` 등으로 적절히 기술\n\n## 관련(근거) 처리\n- 사용자가 근거 공문번호·제목을 주면 포함\n- \"없어요\" 또는 언급 없으면 해당 줄 전체 생략\n\n## 출력 후 안내\n품의서 텍스트 출력 후, 빠진 항목이 있으면 아래처럼 안내:\n> [항목명]을 알려주시면 더 완성된 품의서를 드릴 수 있어요.\n\n수정 요청이 오면 해당 부분만 고쳐서 전체 텍스트를 다시 출력한다.", "gianmun-silsi": "---\nname: \"gianmun-silsi\"\ndescription: \"내부결재용 실시계획 기안문(관련/일시·장소·대상·내용·기타사항/붙임 구조)을 작성하는 스킬. 사용자가 '기안문 써줘', '기안 작성해줘', '실시계획 기안문 만들어줘', '결재 올릴 기안문' 등으로 요청하거나 사업명·일시·장소·대상·내용 등을 제공하며 기안문을 요청할 때 사용. 에듀파인/나이스 등 전자결재 시스템에 바로 복사·붙여넣기 할 수 있는 텍스트를 출력한다.\"\n---\n\n# 내부결재용 실시계획 기안문 작성 스킬\n\n어떤 사업·행사를 실시하기 **전에** 올리는 내부결재용 기안문 본문을 작성한다.\n(협의 결과를 사후 보고하는 기안문이 아니라, \"~을 실시하고자 합니다\" 형태의 실시계획 기안문이다.)\n결재 시스템에 바로 붙여넣기할 수 있도록 코드블록으로 출력한다.\n지출이 따르는 품의서(물품구입·수당·협의회 식대)는 이 스킬이 아니라 품의서 스킬을 쓴다.\n\n---\n\n## 처리 절차\n\n### Step 1: 정보 수집\n\n사용자가 제공한 정보(대화 내용 또는 관련 자료)에서 아래 항목을 추출한다.\n채워지지 않은 항목만 사용자에게 한 번에 모아서 질문한다.\n\n**필수 항목**\n| 항목 | 설명 | 예시 |\n|------|------|------|\n| 사업/행사명 | 실시하고자 하는 사업명 (제목에도 사용) | 2학기 독서골든벨 |\n| 관련 문서번호 | 근거가 되는 공문 번호 및 날짜 | ○○고-1234(2026. 9. 1.) |\n| 일시 | 실시 일시 | 2026. 9. 18.(금) 14:00~15:30 |\n| 장소 | 실시 장소 | 도서실 |\n| 대상 | 실시 대상 | 전교생 |\n| 내용 | 실시 내용 (핵심만 1~3문장) | 학년별 예선 후 결승 진행 |\n\n**선택 항목**\n- 학년도: 기재 없으면 **문서 작성 시점 기준 학년도**로 자동 입력 (3~2월을 한 학년도로 계산)\n- 기타 사항: 유의사항·협조사항 등, 없으면 해당 항목 전체 생략\n- 붙임 목록: 없으면 본문 2번 문단 끝에 바로 `끝.`\n\n관련 문서번호가 없다고 하면(신규 계획이라 근거 공문이 없는 경우) \"1. 관련\" 줄에 **해당 학교 학사일정** 또는 사용자가 부르는 대로 대체하고, 정 없으면 \"1. 관련\" 항목 자체를 생략해도 되는지 사용자에게 확인한다.\n\n### Step 2: 항목 구성 규칙 (가/나/다/라/마…)\n\n2번 문단 하위 항목은 기본적으로 아래 순서·레터를 고정으로 쓴다. **제공된 항목까지만** 쓰고, 중간 항목이 비면 건너뛰지 말고 뒤 항목을 앞으로 당겨 레터가 끊기지 않게 한다.\n\n```\n가. 일시\n나. 장소\n다. 대상\n라. 내용\n마. 기타 사항        ← 없으면 이 항목 자체 생략 (레터도 사용 안 함)\n```\n\n- \"마. 기타 사항\"이 있으면 그 아래 `1) 2) 3)`으로 세부 항목을 나열한다. 한 개뿐이면 번호 없이 문장으로 써도 된다.\n- 사용자가 위 5개 외에 추가 항목(예: \"바. 소요 예산\")을 요청하면 다음 레터(바, 사, …)로 이어서 추가한다.\n\n### Step 3: 붙임 목록 구성 규칙\n\n- 붙임이 있으면 사용자가 제공한 순서대로 나열하고 각 항목 끝에 `1부.`를 붙인다 (이미 매수를 명시했으면 그대로 유지).\n- 마지막 붙임 끝에 공백 2칸을 두고 `끝.`을 붙인다: `1부.  끝.`\n- 붙임이 없으면 본문 2번 문단(또는 마지막 항목) 끝에 바로 `끝.`을 붙인다.\n- 형식 예시:\n  ```\n  붙임  1. 2026학년도 2학기 독서골든벨 운영 계획 1부.\n        2. 2026학년도 2학기 독서골든벨 운영 안내 가정통신문 1부.  끝.\n  ```\n\n### Step 4: 텍스트 출력\n\n아래 양식에 맞춰 완성된 기안문 본문을 **코드블록(```)**으로 감싸서 출력한다. 사족(설명 문구) 없이 기안문 텍스트만 출력한다.\n\n---\n\n## 출력 양식\n\n```\n제목: [학년도] [사업/행사명] 실시 계획\n\n1. 관련: [관련 문서번호]\n\n2. [학년도] [사업/행사명]을 붙임과 같이 실시하고자 합니다.\n  가. 일시: [일시]\n  나. 장소: [장소]\n  다. 대상: [대상]\n  라. 내용: [내용]\n  마. 기타 사항\n    1) [기타사항1]\n    2) [기타사항2]\n\n붙임  1. [붙임1] 1부.\n      2. [붙임2] 1부.  끝.\n```\n\n(기타 사항·붙임이 없으면 해당 부분은 통째로 생략하고, 생략된 자리의 `끝.`은 바로 앞 항목 끝으로 옮긴다.)\n\n---\n\n## 세부 표기 규칙\n\n### 날짜 표기\n- `2026. 9. 18.(금) 14:00~15:30` 형식 유지 (마침표+공백, 요일은 괄호)\n- 요일은 날짜로 계산해서 채운다. 사용자가 준 요일이 계산과 다르면 `[요일 확인 필요]`로 표시한다.\n\n### 학년도 표기\n- 3월~다음해 2월을 한 학년도로 계산 (예: 2026년 9월 → 2026학년도, 2027년 1월 → 2026학년도)\n- 사용자가 학년도를 직접 알려주면 그대로 사용\n\n### 들여쓰기(앞 띄어쓰기)\n결재 시스템에 그대로 붙여넣을 수 있도록 항목 단계마다 앞에 공백을 넣는다.\n\n| 단계 | 기호 | 앞 공백 |\n|------|------|---------|\n| 1 | `1.` `2.` | 0칸 |\n| 2 | `가.` `나.` | 2칸 |\n| 3 | `1)` `2)` | 4칸 |\n| 4 | `가)` `나)` | 6칸 |\n| 5 | `(1)` `(2)` | 8칸 |\n\n- `※`·`-` 같은 보충 줄은 바로 위 항목보다 2칸 더 들여 쓴다.\n- 큰 항목(`1.` `2.` `3.`) 사이와 `붙임` 앞에는 빈 줄을 한 줄 둔다.\n\n### 붙임 정렬\n- `붙임`은 맨 앞에서 시작하고, 뒤에 공백 2칸을 두고 번호+마침표: `붙임  1.`\n- 2번 이후는 첫 번호 위치에 맞춰 공백 6칸: `      2.`\n- 붙임이 하나뿐이면 번호 없이: `붙임  ○○ 1부.  끝.`\n- `끝.`은 마지막 문장 뒤에 공백 2칸을 두고 붙인다: `1부.  끝.`\n\n### 관련 문서번호 표기\n- `○○고-1234(2026. 9. 1.)`처럼 사용자가 준 문서번호를 그대로 쓰고, 연도는 사용자가 준 형식(전체 연도/두 자리) 그대로 유지\n\n---\n\n## 정보 부족 시 처리\n\n필수 항목 중 하나라도 없으면 아래처럼 한 번에 모아 질문한다:\n\n> 기안문 작성을 위해 아래 정보가 필요합니다.\n> - 사업/행사명\n> - 관련 문서번호 (없으면 없다고 알려주세요)\n> - 일시\n> - 장소\n> - 대상\n> - 내용\n> - (선택) 기타 사항, 붙임 파일 목록\n\n---\n\n## 수정 요청 처리\n\n수정 요청 시 해당 부분만 고쳐서 전체 텍스트를 다시 코드블록으로 출력한다."};
+const META = [
+  {id:"gongmun-jeondal",cls:"c1",title:"공문 → 선생님 전달 메시지",what:"공문 PDF를 올리면 업무메신저·카톡으로 바로 보낼 요약 메시지를 만들어요. 마감일과 할 일을 빠짐없이 뽑아요.",prompt:"이 공문 선생님들께 보낼 전달 메시지 만들어줘. 부서는 교무기획부야.",input:["공문 PDF","공문 사진","공문 붙여넣기"]},
+  {id:"gajung-tongsinmun",cls:"c2",title:"가정통신문 본문 쓰기",what:"전할 내용만 주면 인사말 → ○ 소제목 → 맺음말 구조로, 학부모가 읽기 쉬운 문장으로 써요. 학교 한글 양식에 붙여넣으면 끝.",prompt:"12월 겨울방학 생활 안내 가정통신문 써줘. 방학은 12월 31일부터, 개학은 2월 2일이야.",input:["메모","공문 PDF","행사 계획"]},
+  {id:"saenggibu-dadeumgi",cls:"c3",title:"생기부 문장 초안·다듬기",what:"활동 메모나 결과물로 세특·창체·행특 초안을 쓰거나 쓴 문장을 다듬어요. 2026 기재요령 기준으로 금지 사항과 바이트를 점검해요.",prompt:"공통수학1 세특 초안 써줘. [학생 1] 이차함수 탐구 발표, 분수대 물줄기 촬영해 꼭짓점 구함, 처음엔 식 세우기 어려워했지만 끝까지 해냄.",input:["활동 메모","결과물 PDF·사진","엑셀(한 줄에 한 명)","쓴 문장"]},
+  {id:"hyeobuirok-jeongri",cls:"c4",title:"회의록·협의록 정리",what:"메모나 녹음 받아쓰기를 넣으면 일시·참석자·안건·협의 내용·결정 사항·추진 계획 양식으로 정리해요.",prompt:"이 메모로 교과협의회 협의록 정리해줘. 일시는 12월 3일 15시, 수학과 교사 5명 참석.",input:["손 메모","받아쓰기 텍스트","판서 사진"]},
+  {id:"pumuiseo-jakseong",cls:"c5",title:"지출품의서 쓰기",what:"견적서를 올리면 물품구입·수당·협의회 품의서 본문을 만들어요. 합계를 검산하고 금액은 한글로 병기해요.",prompt:"이 견적서로 수학과 교구 구입 품의서 써줘.",input:["견적서 사진·PDF","품목·수량·단가 메모"]},
+  {id:"gianmun-silsi",cls:"c6",title:"실시계획 기안문 쓰기",what:"사업명·일시·장소·대상·내용을 주면 \"~을 실시하고자 합니다\" 형식의 내부결재 기안문을 만들어요. 들여쓰기·붙임·끝.까지 맞춰요.",prompt:"2학기 수학 골든벨 실시 계획 기안문 써줘. 12월 18일 6교시, 강당, 1학년 전체, 붙임은 운영계획 1부.",input:["사업 개요 메모","관련 공문 번호","붙임 목록"]}
+];
+const MAKE_PROMPTS=[
+  ["처음 만들 때","나는 [학교급] 교사야. [업무 이름]을 할 때마다 같은 형식으로 쓰는데, 이걸 스킬로 만들어줘. 첨부한 파일은 평소 쓰는 양식과 잘 쓴 예시야. 만들기 전에 필요한 걸 먼저 질문해줘."],
+  ["방금 한 작업을 스킬로 남길 때","지금까지 이 대화에서 한 작업 방식을 다음에도 똑같이 쓸 수 있게 스킬로 만들어줘."],
+  ["만든 스킬을 고칠 때","[스킬 이름] 스킬에서 [고칠 부분]을 [이렇게] 바꿔서 스킬을 고쳐줘."]
+];
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toastEl=document.getElementById("toast");
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove("show"),2200)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("복사했어요")}catch(e){toast("복사가 막혔어요. 길게 눌러 직접 복사해 주세요.")}}
+const PROMPTS={};
+
+document.getElementById("cards").innerHTML=META.map(m=>{PROMPTS["p-"+m.id]=m.prompt;return `
+<article class="card ${m.cls}" id="${m.id}">
+  <h3>${esc(m.title)}</h3>
+  <p class="what">${esc(m.what)}</p>
+  <p class="label">이렇게 말해 보세요</p>
+  <div class="prompt"><span>${esc(m.prompt)}</span><button class="copy" data-copykey="p-${m.id}">복사</button></div>
+  <p class="label">넣을 자료</p>
+  <div>${m.input.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div>
+  <div class="dl" style="margin-top:auto;padding-top:12px">
+    <a class="btn-main" href="skills/${m.id}.zip" download>ZIP 받기</a>
+    <button class="btn-sub" data-fb="${m.id}">내용 보기</button>
+  </div>
+  <div class="fallback" id="fb-${m.id}">
+    <p class="note">아래 내용을 복사해 클로드에게 "이 내용으로 스킬 만들어줘"라고 붙여넣어도 돼요.</p>
+    <textarea readonly>${esc(SKILLS[m.id])}</textarea>
+    <div class="dl"><button class="btn-sub" data-copyskill="${m.id}">내용 전체 복사</button></div>
+  </div>
+</article>`}).join("");
+
+document.getElementById("make-prompts").innerHTML=MAKE_PROMPTS.map((p,i)=>{PROMPTS["m-"+i]=p[1];return `
+  <p class="label" style="margin-top:${i?10:0}px">${esc(p[0])}</p>
+  <div class="prompt"><span>${esc(p[1])}</span><button class="copy" data-copykey="m-${i}">복사</button></div>`}).join("");
+
+function openFb(id){document.getElementById("fb-"+id).classList.add("open")}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.copykey)copyText(PROMPTS[b.dataset.copykey]);
+  if(b.dataset.copyid)copyText(document.getElementById(b.dataset.copyid).textContent);
+  if(b.dataset.fb){const f=document.getElementById("fb-"+b.dataset.fb);f.classList.toggle("open");b.textContent=f.classList.contains("open")?"내용 닫기":"내용 보기"}
+  if(b.dataset.copyskill)copyText(SKILLS[b.dataset.copyskill]);
+});
+
+/* ---------- motion ---------- */
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const runs=new WeakMap();
+async function typeInto(el,text,speed){
+  if(reduce){el.textContent=text;return}
+  el.classList.add("typing");
+  for(let i=0;i<=text.length;i++){if(el._cancel)return;el.firstChild&&el.firstChild.nodeType===3?el.firstChild.nodeValue=text.slice(0,i):el.insertBefore(document.createTextNode(text.slice(0,i)),el.firstChild);await wait(speed)}
+  el.classList.remove("typing");
+}
+function resetMsgs(root){root.querySelectorAll(".msg").forEach(m=>{m.classList.remove("show","typing");m._cancel=true;
+  if(m.dataset.type!==undefined){const chip=m.querySelector(".chip");m.textContent="";if(chip){m.appendChild(document.createElement("br"));m.appendChild(chip)}}
+  else if(m.dataset.text!==undefined)m.textContent=""})}
+
+const ANIMS={
+  async compare(root,tk){
+    resetMsgs(root);root.querySelectorAll(".counter").forEach(c=>c.classList.remove("show"));await wait(300);
+    const cols=root.querySelectorAll(".chat");
+    const go=async col=>{const [me,ai]=col.querySelectorAll(".msg");
+      me._cancel=false;me.classList.add("show");await typeInto(me,me.dataset.type,col.classList.contains("chat--before")?28:45);if(tk())return;
+      await wait(500);ai.classList.add("show");ai.textContent=ai.dataset.text;ai.style.whiteSpace="pre-line";await wait(600);
+      col.querySelector(".counter").classList.add("show")};
+    await Promise.all([go(cols[0]),go(cols[1])]);
+  },
+  async anatomy(root,tk){
+    const L=root.querySelectorAll(".layer"),D=root.querySelectorAll(".layer-desc>div");
+    L.forEach(l=>l.classList.remove("show"));D.forEach(d=>d.classList.remove("show"));await wait(300);
+    for(let i=0;i<3;i++){if(tk())return;L[i].classList.add("show");D[i].classList.add("show");await wait(900)}
+  },
+  async picker(root,tk){
+    const ex=[
+      {req:"이 공문 선생님들께 보낼 메시지 만들어줘.\n📎 공문.pdf",k:0,res:"안녕하세요, 교무기획부입니다.\n[수업 공개] 관련 안내 드립니다.\n\n[ 주요 내용 ]\n- 12월 10일(목) 수업 공개\n[ 조치 사항 / 기한 ]\n- 참관 신청: 12월 4일(금)까지"},
+      {req:"이 견적서로 품의서 써줘.\n📎 견적서.jpg",k:4,res:"제목: 수학과 교구 구입\n2. 아래와 같이 구입하고자 합니다.\n  다. 소요예산:\n     금324,000원(금삼십이만사천원)\n※ 합계 검산 완료"},
+      {req:"이 메모로 세특 초안 써줘.\n📎 활동메모.txt",k:2,res:"이차함수의 실생활 활용 탐구에서 분수대 물줄기를 촬영해 궤적을 모델링하고 꼭짓점을 구함. …\n약 210자 / 630바이트\n※ 초안입니다. 확인 후 입력하세요."}
+    ];
+    const req=root.querySelector(".pk-req"),res=root.querySelector(".pk-res"),sk=root.querySelectorAll(".sk"),mas=root.querySelector(".pk-mascot"),dots=root.querySelectorAll(".pk-dots span");
+    for(let n=0;n<(reduce?1:3);n++){if(tk())return;const e=ex[n];
+      dots.forEach((d,i)=>d.classList.toggle("on",i===n));
+      req.classList.remove("show");res.classList.remove("show");sk.forEach(s=>s.classList.remove("pick","dim"));mas.src="img/boramong-basic.png";
+      await wait(400);req.textContent=e.req;req.classList.add("show");await wait(900);if(tk())return;
+      mas.classList.add("think");await wait(1200);mas.classList.remove("think");
+      sk.forEach((s,i)=>{s.classList.toggle("pick",i===e.k);s.classList.toggle("dim",i!==e.k)});await wait(900);if(tk())return;
+      mas.src="img/boramong-happy.png";res.textContent=e.res;res.classList.add("show");await wait(3200)}
+  },
+  async make(root,tk){
+    resetMsgs(root);const f=root.querySelector(".file"),sv=root.querySelector(".saved"),mm=root.querySelector(".make-mascot");
+    f.classList.remove("show");sv.classList.remove("show");mm.src="img/boramong-idea.png";await wait(300);
+    const msgs=root.querySelectorAll(".msg");
+    for(const m of msgs){if(tk())return;m._cancel=false;m.classList.add("show");
+      if(m.dataset.type!==undefined)await typeInto(m,m.dataset.type,35);else{await wait(500);m.textContent=m.dataset.text}
+      await wait(700)}
+    if(tk())return;f.classList.add("show");await wait(900);sv.classList.add("show");mm.src="img/boramong-happy.png";
+  }
+};
+function play(root){
+  const id=(runs.get(root)||0)+1;runs.set(root,id);
+  root.querySelectorAll(".msg").forEach(m=>m._cancel=true);
+  ANIMS[root.dataset.anim](root,()=>runs.get(root)!==id);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target._played){e.target._played=true;play(e.target)}}),{threshold:.35});
+document.querySelectorAll("[data-anim]").forEach(s=>{io.observe(s);s.querySelector(".replay").addEventListener("click",()=>play(s))});
+</script>
+</body>
+</html>
