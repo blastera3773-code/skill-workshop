@@ -188,6 +188,21 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:18px 0 40px;font
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+.demo-one{font-family:var(--heading);font-size:16px;line-height:1.5;margin:4px 0 8px}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.demo-tag{font-size:12.5px;color:var(--muted)}
+.chat.demo{background:rgba(255,255,255,.6);min-height:0;padding:12px}
+.chat.demo .msg{opacity:1;transform:none;display:none}
+.chat.demo .msg.show{display:block;animation:demoIn .35s}
+.chat.demo .msg.ai{white-space:pre-wrap;background:var(--surface);border:1.5px solid var(--lavender-300);font-size:14px;line-height:1.6}
+.chat.demo .dots{display:none;align-self:flex-start;background:var(--lavender-100);border-radius:16px;padding:8px 14px;letter-spacing:3px}
+.chat.demo .dots.show{display:block}
+.demo-tail{display:none;font-size:14px;margin-top:8px;font-family:var(--heading)}
+.demo-tail.show{display:block;animation:demoIn .35s}
+@keyframes demoIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details.raw{margin-top:10px}
+details.raw summary{cursor:pointer;font-size:13.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -418,6 +433,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const toastEl=document.getElementById("toast");
 function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove("show"),2200)}
 async function copyText(t){try{await navigator.clipboard.writeText(t);toast("복사했어요")}catch(e){toast("복사가 막혔어요. 길게 눌러 직접 복사해 주세요.")}}
+const DEMO={"gongmun-jeondal": {"one": "공문 PDF만 올리면 → 교사 메신저에 바로 보낼 요약 메시지가 나와요.", "me": "이 공문 선생님들께 보낼 전달 메시지 만들어줘. 부서는 교무기획부야.", "chip": "📎 공문.pdf", "ai": "안녕하세요, 교무기획부입니다.\n겨울방학 직무연수 관련하여 안내 드립니다.\n\n문서번호: 교육과정과-1234\n\n[ 주요 내용 ]\n- 겨울방학 중 원격 직무연수 안내\n- 대상: 희망 교원\n\n[ 조치 사항 / 기한 ]\n- 신청: 12월 11일(금)까지\n\n원문 공문은 첨부 파일을 확인해 주시기 바랍니다.", "tail": "✔ 마감일 + 요일, 할 일을 빠짐없이 뽑아 줘요"}, "gajung-tongsinmun": {"one": "전할 내용만 주면 → 학부모가 읽기 쉬운 가정통신문 본문이 나와요.", "me": "12월 겨울방학 생활 안내 가정통신문 써줘. 방학은 12월 31일부터, 개학은 2월 2일이야.", "chip": null, "ai": "제목: 겨울방학 생활 안내\n\n안녕하십니까? [학교명] [부서명]입니다.\n한 해 동안 성장한 자녀들의 모습을 함께 돌아보는 시기입니다. 이에 아래와 같이 안내드립니다.\n\n○ 방학 기간\n  - 방학: 12월 31일(목)부터\n  - 개학: 2월 2일(화)\n\n○ 가정에서 부탁드립니다\n  - 규칙적인 생활과 안전 지도에 협조해 주세요.\n\n문의: [부서명] [연락처]", "tail": "✔ 학교명·연락처는 지어내지 않고 빈칸으로 남겨 줘요"}, "saenggibu-dadeumgi": {"one": "활동 메모를 주면 → 생기부 문체 초안 + 글자 수·금지어·AI 투 점검까지 해 줘요.", "me": "공통수학1 세특 초안 써줘. [학생 1] 이차함수 탐구 발표, 분수대 물줄기 촬영해 꼭짓점 구함, 처음엔 식 세우기 어려워했지만 끝까지 해냄.", "chip": null, "ai": "[학생 1]\n이차함수 단원에서 분수대 물줄기를 촬영해 포물선 위의 점 좌표를 읽고, 이차함수의 식을 세워 꼭짓점을 구하는 탐구를 발표함. 처음에는 식을 세우는 데 어려움을 겪었으나 여러 번 다시 계산하며 끝까지 결과를 구해 냄.\n\n약 120자 / 294바이트\n\n※ 초안입니다. 학생의 실제 활동과 맞는지, 기재요령 유의사항을 지켰는지 확인한 뒤 입력하세요.", "tail": "✔ 메모에 없는 칭찬은 넣지 않고, '보충 필요'로 알려 줘요"}, "hyeobuirok-jeongri": {"one": "회의 메모를 넣으면 → 안건·협의 내용·결정 사항 양식의 협의록으로 정리해요.", "me": "이 메모로 교과협의회 협의록 정리해줘. 일시는 12월 3일 15시, 수학과 교사 5명 참석.", "chip": "📎 회의메모.txt", "ai": "수학과 교과협의회 협의록\n\n일시: 2026. 12. 3.(목) 15:00\n참석자: 수학과 교사 5명\n\n1. 안건\n  가. 겨울방학 전 수업 운영 방안\n\n2. 협의 내용\n  가. 겨울방학 전 수업 운영 방안\n    - 보충 활동 시간 배분에 대한 의견이 있었음\n    → 결정: [결정 여부 확인 필요]\n\n3. 결정 사항 및 추진 계획\n  - 추후 재논의하기로 함", "tail": "✔ 결론이 안 난 건 '확인 필요'로 표시해요 (지어내지 않아요)"}, "pumuiseo-jakseong": {"one": "견적서를 올리면 → 품의서 본문 + 금액 검산 + 한글 금액 병기까지 해 줘요.", "me": "이 견적서로 수학과 교구 구입 품의서 써줘.", "chip": "📎 견적서.jpg", "ai": "제목: 수학과 교구 구입\n\n2. 수학과 교구를 아래와 같이 구입하고자 합니다.\n  가. 내역: 정다면체 모형 세트 10개\n  나. 용도: 수업 활용\n  다. 소요예산: 금150,000원(금일십오만원)\n  라. 산출내역: 15,000원 × 10개\n\n붙임  지출(지급)품의서 1부.  끝.", "tail": "✔ 검산: 15,000 × 10 = 150,000 일치"}, "gianmun-silsi": {"one": "사업 개요만 주면 → 에듀파인에 붙여넣을 실시계획 기안문이 나와요.", "me": "2학기 수학 골든벨 실시 계획 기안문 써줘. 12월 18일 6교시, 강당, 1학년 전체, 붙임은 운영계획 1부.", "chip": null, "ai": "제목: 2학기 수학 골든벨 실시 계획\n\n1. 2학기 수학 골든벨을 아래와 같이 실시하고자 합니다.\n  가. 일시: 2026. 12. 18.(금) 6교시\n  나. 장소: 강당\n  다. 대상: 1학년 전체\n\n붙임  수학 골든벨 운영계획 1부.  끝.", "tail": "✔ 들여쓰기·붙임·끝. 까지 맞춰 줘요"}};
 const PROMPTS={};
 
 document.getElementById("cards").innerHTML=META.map(m=>{PROMPTS["p-"+m.id]=m.prompt;return `
@@ -430,12 +446,22 @@ document.getElementById("cards").innerHTML=META.map(m=>{PROMPTS["p-"+m.id]=m.pro
   <div>${m.input.map(i=>`<span class="tag">${esc(i)}</span>`).join("")}</div>
   <div class="dl" style="margin-top:auto;padding-top:12px">
     <a class="btn-main" href="skills/${m.id}.zip" download>ZIP 받기</a>
-    <button class="btn-sub" data-fb="${m.id}">내용 보기</button>
+    <button class="btn-sub" data-fb="${m.id}">미리 보기</button>
   </div>
   <div class="fallback" id="fb-${m.id}">
-    <p class="note">아래 내용을 복사해 클로드에게 "이 내용으로 스킬 만들어줘"라고 붙여넣어도 돼요.</p>
-    <textarea readonly>${esc(SKILLS[m.id])}</textarea>
-    <div class="dl"><button class="btn-sub" data-copyskill="${m.id}">내용 전체 복사</button></div>
+    <p class="demo-one">💡 ${esc(DEMO[m.id].one)}</p>
+    <div class="demo-bar"><span class="demo-tag">예시 화면 (가짜 자료)</span><button class="replay" data-replay="${m.id}">▶ 다시 보기</button></div>
+    <div class="chat demo" id="demo-${m.id}">
+      <div class="msg me"></div>
+      <div class="dots">● ● ●</div>
+      <div class="msg ai"></div>
+    </div>
+    <p class="demo-tail" id="tail-${m.id}"></p>
+    <details class="raw"><summary>원본 스킬 파일 보기 (고급)</summary>
+      <p class="note">아래 내용을 복사해 클로드에게 "이 내용으로 스킬 만들어줘"라고 붙여넣어도 돼요.</p>
+      <textarea readonly>${esc(SKILLS[m.id])}</textarea>
+      <div class="dl"><button class="btn-sub" data-copyskill="${m.id}">내용 전체 복사</button></div>
+    </details>
   </div>
 </article>`}).join("");
 
@@ -443,12 +469,34 @@ document.getElementById("make-prompts").innerHTML=MAKE_PROMPTS.map((p,i)=>{PROMP
   <p class="label" style="margin-top:${i?10:0}px">${esc(p[0])}</p>
   <div class="prompt"><span>${esc(p[1])}</span><button class="copy" data-copykey="m-${i}">복사</button></div>`}).join("");
 
+
+const demoRun={};
+async function playDemo(id){
+  const d=DEMO[id],root=document.getElementById("demo-"+id),tail=document.getElementById("tail-"+id);
+  const me=root.querySelector(".msg.me"),ai=root.querySelector(".msg.ai"),dots=root.querySelector(".dots");
+  const tok=(demoRun[id]||0)+1;demoRun[id]=tok;const dead=()=>demoRun[id]!==tok;
+  const sl=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+  me.classList.remove("show");ai.classList.remove("show");dots.classList.remove("show");tail.classList.remove("show");
+  me.textContent="";ai.textContent="";
+  await sl(250);if(dead())return;
+  me.classList.add("show");
+  for(let i=1;i<=d.me.length;i++){if(dead())return;me.textContent=d.me.slice(0,i)+(i<d.me.length?"":"");await sl(22)}
+  if(d.chip){me.appendChild(document.createElement("br"));const c=document.createElement("span");c.className="chip";c.textContent=d.chip;me.appendChild(c);await sl(500);if(dead())return}
+  await sl(300);if(dead())return;
+  dots.classList.add("show");await sl(900);if(dead())return;
+  dots.classList.remove("show");ai.classList.add("show");
+  const lines=d.ai.split("\n");
+  for(let i=0;i<lines.length;i++){if(dead())return;ai.textContent=lines.slice(0,i+1).join("\n");await sl(160)}
+  await sl(350);if(dead())return;
+  tail.textContent=d.tail;tail.classList.add("show");
+}
 function openFb(id){document.getElementById("fb-"+id).classList.add("open")}
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.copykey)copyText(PROMPTS[b.dataset.copykey]);
   if(b.dataset.copyid)copyText(document.getElementById(b.dataset.copyid).textContent);
-  if(b.dataset.fb){const f=document.getElementById("fb-"+b.dataset.fb);f.classList.toggle("open");b.textContent=f.classList.contains("open")?"내용 닫기":"내용 보기"}
+  if(b.dataset.fb){const f=document.getElementById("fb-"+b.dataset.fb);f.classList.toggle("open");const o=f.classList.contains("open");b.textContent=o?"닫기":"미리 보기";if(o)playDemo(b.dataset.fb)}
+  if(b.dataset.replay)playDemo(b.dataset.replay);
   if(b.dataset.copyskill)copyText(SKILLS[b.dataset.copyskill]);
 });
 
